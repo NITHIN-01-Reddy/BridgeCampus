@@ -38,7 +38,8 @@ import CompanyList from "../pages/company/companies";
 
 import BridgeAI from "../features/bridgeAI/pages/BridgeAI";
 
-
+import KNNCareerRecommender from '../components/KNNCareerRecommender';
+import AlumniMentorship from "../components/AlumniMentorshipHub";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -231,6 +232,9 @@ element={
     path="/student/bridge-ai"
     element={<BridgeAI />}
 />
+
+<Route path="/knn-predictor" element={<KNNCareerRecommender />} />
+<Route path="/alumni-mentorship" element={<AlumniMentorship />} />
 
 
       </Routes>

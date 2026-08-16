@@ -12,6 +12,7 @@ import {
   FaUsers,
   FaBook,
   FaRobot,
+  FaUserFriends, FaGraduationCap
 } from "react-icons/fa";
 
 import { Link } from "react-router-dom";
@@ -72,6 +73,22 @@ function StudentSidebar() {
           <FaBriefcase />
           Jobs Portal
         </Link>
+
+        <Link
+  to="/knn-predictor"
+  className="flex items-center gap-4"
+>
+  <FaBrain />
+   Career Predictor
+</Link>
+
+<Link
+  to="/alumni-mentorship"
+  className="flex items-center gap-4"
+>
+  <FaUserFriends />
+  Alumni Mentorship
+</Link>
 
         <Link
   to="/mentor-recommendations"

@@ -31,7 +31,7 @@ import companyRoutes from "./routes/placement/companyRoutes.js";
 
 
 import bridgeAIRoutes from "./routes/bridgeAIRoutes.js";
-
+import knnRoutes from "./knnRecommendationModule.js";
 
 connectDB();
 
@@ -95,6 +95,7 @@ app.use(
 
 app.use("/api/v1/bridge-ai", bridgeAIRoutes);
 
+app.use("/api/v1/knn", knnRoutes);
 
 
 app.get("/", (req, res) => {
