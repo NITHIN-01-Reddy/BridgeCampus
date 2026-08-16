@@ -516,10 +516,10 @@ export default function AlumniMentorshipHub() {
         </div>
       )}
 
-      {/* TAB 2: LIVE AMAS & WEBINARS */}
+      
       {activeTab === 'webinars' && (
         <div className="space-y-6">
-          <div className="bg-gradient-to-r from-amber-950/40 via-slate-800 to-slate-900 p-5 rounded-2xl border border-amber-500/30 flex items-center justify-between">
+          <div className="bg-linear-to-r from-amber-950/40 via-slate-800 to-slate-900 p-5 rounded-2xl border border-amber-500/30 flex items-center justify-between">
             <div>
               <span className="text-xs text-amber-400 font-bold uppercase tracking-wider">Group Masterclasses</span>
               <h2 className="text-xl font-extrabold text-white mt-0.5">Live Alumni AMA Webinars</h2>
@@ -656,7 +656,7 @@ export default function AlumniMentorshipHub() {
 
       {/* TAB 4: DIRECT MESSAGES / ASYNC CHAT */}
       {activeTab === 'chat' && (
-        <div className="bg-slate-800/90 rounded-2xl border border-slate-700 grid grid-cols-1 md:grid-cols-12 overflow-hidden h-[500px]">
+        <div className="bg-slate-800/90 rounded-2xl border border-slate-700 grid grid-cols-1 md:grid-cols-12 overflow-hidden h-125">
           {/* Chat List */}
           <div className="md:col-span-4 border-r border-slate-700 bg-slate-900/60 p-4 space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Active Conversations</h3>

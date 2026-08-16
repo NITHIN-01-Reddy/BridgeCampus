@@ -14,11 +14,11 @@ export default function KNNCareerRecommender() {
   const [selectedSkills, setSelectedSkills] = useState(['React', 'Node.js', 'SQL']);
   const [kValue, setKValue] = useState(3);
 
-  // Analysis Result State
+  
   const [loading, setLoading] = useState(false);
   const [analysisResult, setAnalysisResult] = useState(null);
 
-  // Quick skill toggle list
+  
   const popularSkills = ['React', 'Node.js', 'Python', 'SQL', 'Java', 'Docker', 'System Design', 'AWS'];
 
   const toggleSkill = (skill) => {
@@ -33,10 +33,10 @@ export default function KNNCareerRecommender() {
     setLoading(true);
 
     setTimeout(() => {
-      // Feature normalization helper: maps range [min, max] to [0, 1]
+      
       const norm = (v, min, max) => (v - min) / (max - min);
 
-      // Training dataset of placed alumni
+      
       const HISTORICAL_PLACED_ALUMNI = [
         { id: 'alum-1', name: 'Aarav Sharma', company: 'Google', role: 'Senior Software Engineer', gradYear: 2021, cgpa: 8.8, dsa: 9, webDev: 8, cloud: 4, ai: 3, skills: ['System Design', 'React', 'Node.js', 'Distributed Systems'] },
         { id: 'alum-2', name: 'Priya Sundaram', company: 'Microsoft', role: 'Product Manager', gradYear: 2020, cgpa: 8.2, dsa: 6, webDev: 9, cloud: 5, ai: 4, skills: ['Product Strategy', 'UI/UX Design', 'Agile Management', 'Resume Prep'] },
@@ -46,7 +46,7 @@ export default function KNNCareerRecommender() {
         { id: 'alum-6', name: 'Neha Gupta', company: 'Adobe', role: 'Data Scientist', gradYear: 2022, cgpa: 8.9, dsa: 7, webDev: 3, cloud: 5, ai: 9, skills: ['Python', 'TensorFlow', 'SQL', 'Data Pipelines'] }
       ];
 
-      // Student vector
+      
       const sVector = [
         norm(cgpa, 5.0, 10.0),
         norm(dsa, 1, 10),
@@ -55,7 +55,7 @@ export default function KNNCareerRecommender() {
         norm(ai, 1, 10)
       ];
 
-      // Calculate distance to all alumni
+     
       const evaluated = HISTORICAL_PLACED_ALUMNI.map((alum) => {
         const aVector = [
           norm(alum.cgpa, 5.0, 10.0),
@@ -75,11 +75,11 @@ export default function KNNCareerRecommender() {
         return { alum, distance: dist, similarity };
       });
 
-      // Sort by Euclidean distance
+      
       evaluated.sort((a, b) => a.distance - b.distance);
       const kNearest = evaluated.slice(0, kValue);
 
-      // Majority voting for predicted role
+      
       const votes = {};
       kNearest.forEach(({ alum }) => {
         votes[alum.role] = (votes[alum.role] || 0) + 1;
@@ -94,7 +94,7 @@ export default function KNNCareerRecommender() {
         }
       });
 
-      // Skill gap analysis
+      
       const skillFreq = {};
       kNearest.forEach(({ alum }) => {
         alum.skills.forEach((sk) => {
@@ -118,7 +118,7 @@ export default function KNNCareerRecommender() {
 
   return (
     <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800 space-y-8 max-w-6xl mx-auto">
-      {/* Widget Header */}
+      
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
         <div>
           <div className="inline-flex items-center space-x-2 bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full text-xs font-semibold border border-indigo-500/30">
@@ -133,7 +133,7 @@ export default function KNNCareerRecommender() {
           </p>
         </div>
 
-        {/* K Value Selector */}
+        
         <div className="flex items-center space-x-3 bg-slate-800/90 px-4 py-2 rounded-2xl border border-slate-700">
           <span className="text-xs font-semibold text-slate-300">Set K-Neighbors:</span>
           {[3, 5].map((k) => (
@@ -151,7 +151,7 @@ export default function KNNCareerRecommender() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Column: Input Sliders */}
+        
         <div className="lg:col-span-5 bg-slate-800/50 p-6 rounded-2xl border border-slate-700/80 space-y-5">
           <h3 className="text-sm font-bold uppercase tracking-wider text-indigo-400 flex items-center space-x-2">
             <BarChart3 className="w-4 h-4" />
@@ -276,11 +276,10 @@ export default function KNNCareerRecommender() {
           </button>
         </div>
 
-        {/* Right Column: Prediction Results */}
         <div className="lg:col-span-7 flex flex-col justify-between">
           {analysisResult ? (
             <div className="space-y-6 animate-in fade-in duration-300">
-              {/* Prediction Banner */}
+             
               <div className="bg-gradient-to-r from-indigo-900/80 to-slate-800 p-5 rounded-2xl border border-indigo-500/30 flex items-center justify-between">
                 <div>
                   <span className="text-xs text-indigo-300 font-semibold uppercase tracking-wider">
@@ -301,7 +300,7 @@ export default function KNNCareerRecommender() {
                 </div>
               </div>
 
-              {/* Nearest Alumni Matches */}
+              
               <div className="space-y-3">
                 <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center space-x-2">
                   <UserCheck className="w-4 h-4 text-emerald-400" />
@@ -335,7 +334,7 @@ export default function KNNCareerRecommender() {
                 </div>
               </div>
 
-              {/* Skill Gap Card */}
+             
               <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl space-y-2">
                 <h4 className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center space-x-2">
                   <AlertCircle className="w-4 h-4 text-amber-400" />
