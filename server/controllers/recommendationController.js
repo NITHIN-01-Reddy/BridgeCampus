@@ -1,352 +1,134 @@
 import User from "../models/User.js";
-import Job
-from "../models/Job.js";
-import Course
-from "../models/Course.js";
+import Job from "../models/Job.js";
+import Course from "../models/Course.js";
+import { knnRankBySkills } from "../utils/knnSimilarity.js";
 
-export const recommendMentors =
-async (
-req,
-res
-)=>{
 
-try{
-
-const student =
-await User.findById(
-req.user.id
-);
-
-if(
-student.role !==
-"student"
-){
-
-return res.status(403).json({
-message:
-"Only students allowed"
-});
-
-}
-
-const studentSkills =
-student.skills
-.toLowerCase()
-.split(",");
-
-const mentors =
-await User.find({
-
-role:"mentor"
-
-});
-
-const recommendations =
-mentors.map(
-
-mentor=>{
-
-const mentorSkills =
-mentor.skills
-.toLowerCase()
-.split(",");
-
-let score = 0;
-
-studentSkills.forEach(
-
-skill=>{
-
-if(
-mentorSkills.includes(
-skill.trim()
-)
-){
-
-score++;
-
-}
-
-}
-
-);
-
-return{
-
-mentor,
-score
-
-};
-
-}
-
-);
-
-const sorted =
-recommendations
-.sort(
-(a,b)=>
-b.score-a.score
-);
-
-res.json(
-sorted.slice(0,5)
-);
-
-}
-
-catch(error){
-
-res.status(500).json({
-message:error.message
-});
-
-}
-
-};
-
-export const recommendAlumni =
-async (req, res) => {
-
+export const recommendMentors = async (req, res) => {
   try {
+    const student = await User.findById(req.user.id);
 
-    const student =
-      await User.findById(
-        req.user.id
-      );
-
-    if (
-      student.role !== "student"
-    ) {
-
-      return res.status(403).json({
-        message:
-          "Only students allowed",
-      });
-
+    if (!student) {
+      return res.status(404).json({ message: "Student not found" });
     }
 
-    const studentSkills =
-      student.skills
-        ?.toLowerCase()
-        .split(",") || [];
+    if (student.role !== "student") {
+      return res.status(403).json({ message: "Only students allowed" });
+    }
 
-    const alumni =
-      await User.find({
-        role: "alumni",
-      });
+    
 
-    const recommendations =
-      alumni.map((alumnus) => {
+    const mentors = await User.find({ role: "mentor" });
 
-        const alumniSkills =
-          alumnus.skills
-            ?.toLowerCase()
-            .split(",") || [];
 
-        let score = 0;
-
-        studentSkills.forEach(
-          (skill) => {
-
-            if (
-              alumniSkills.includes(
-                skill.trim()
-              )
-            ) {
-              score++;
-            }
-
-          }
-        );
-
-        return {
-          alumni: alumnus,
-          score,
-        };
-
-      });
-
-    const sorted =
-      recommendations.sort(
-        (a, b) =>
-          b.score - a.score
-      );
-
-    res.json(
-      sorted.slice(0, 5)
-    );
-
-  }
-
-  catch (error) {
-
-    res.status(500).json({
-      message:
-        error.message,
+    const ranked = knnRankBySkills(student.skills, mentors, {
+      getSkills: (mentor) => mentor.skills,
+      k: 5,
     });
 
+   
+    const response = ranked.map(({ item, score, sharedSkills }) => ({
+      mentor: item,
+      score,
+      sharedSkills,
+    }));
+
+    res.json(response);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
-
-};
-export const recommendJobs =
-async (req,res)=>{
-
-try{
-
-const student =
-await User.findById(
-req.user.id
-);
-
-const studentSkills =
-student.skills
-?.toLowerCase()
-.split(",") || [];
-
-const jobs =
-await Job.find();
-
-const recommendations =
-jobs.map(job=>{
-
-const jobSkills =
-job.skills
-?.toLowerCase()
-.split(",") || [];
-
-let score = 0;
-
-studentSkills.forEach(
-
-skill=>{
-
-if(
-
-jobSkills.includes(
-skill.trim()
-)
-
-){
-
-score++;
-
-}
-
-}
-
-);
-
-return{
-
-job,
-score
-
 };
 
-});
 
-const sorted =
-recommendations
-.sort(
-(a,b)=>
-b.score-a.score
-);
+ 
+export const recommendAlumni = async (req, res) => {
+  try {
+    const student = await User.findById(req.user.id);
 
-res.json(
-sorted.slice(0,10)
-);
+    if (!student) {
+      return res.status(404).json({ message: "Student not found" });
+    }
 
-}
+    if (student.role !== "student") {
+      return res.status(403).json({ message: "Only students allowed" });
+    }
 
-catch(error){
+    const alumni = await User.find({ role: "alumni" });
 
-res.status(500).json({
+    const ranked = knnRankBySkills(student.skills, alumni, {
+      getSkills: (alumnus) => alumnus.skills,
+      k: 5,
+    });
 
-message:
-error.message
+    const response = ranked.map(({ item, score, sharedSkills }) => ({
+      alumni: item,
+      score,
+      sharedSkills,
+    }));
 
-});
-
-}
-
+    res.json(response);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
 
-export const recommendCourses =
-async(req,res)=>{
 
-try{
 
-const student =
-await User.findById(
-req.user.id
-);
+export const recommendJobs = async (req, res) => {
+  try {
+    const student = await User.findById(req.user.id);
 
-const interests =
-student.interests
-?.toLowerCase()
-.split(",") || [];
+    const studentSkills = student.skills?.toLowerCase().split(",") || [];
 
-const courses =
-await Course.find();
+    const jobs = await Job.find();
 
-const recommendations =
-courses.map(course=>{
+    const recommendations = jobs.map((job) => {
+      const jobSkills = job.skills?.toLowerCase().split(",") || [];
 
-const category =
-course.category
-.toLowerCase();
+      let score = 0;
+      studentSkills.forEach((skill) => {
+        if (jobSkills.includes(skill.trim())) {
+          score++;
+        }
+      });
 
-let score = 0;
+      return { job, score };
+    });
 
-interests.forEach(
+    const sorted = recommendations.sort((a, b) => b.score - a.score);
 
-interest=>{
-
-if(
-
-category.includes(
-interest.trim()
-)
-
-){
-
-score++;
-
-}
-
-}
-
-);
-
-return{
-
-course,
-score
-
+    res.json(sorted.slice(0, 10));
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
 
-});
+export const recommendCourses = async (req, res) => {
+  try {
+    const student = await User.findById(req.user.id);
 
-const sorted =
-recommendations
-.sort(
-(a,b)=>
-b.score-a.score
-);
+    const interests = student.interests?.toLowerCase().split(",") || [];
 
-res.json(
-sorted.slice(0,10)
-);
+    const courses = await Course.find();
 
-}
+    const recommendations = courses.map((course) => {
+      const category = course.category.toLowerCase();
 
-catch(error){
+      let score = 0;
+      interests.forEach((interest) => {
+        if (category.includes(interest.trim())) {
+          score++;
+        }
+      });
 
-res.status(500).json({
-message:error.message
-});
+      return { course, score };
+    });
 
-}
+    const sorted = recommendations.sort((a, b) => b.score - a.score);
 
+    res.json(sorted.slice(0, 10));
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
+
