@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { motion } from "framer-motion";
 import { Eye, EyeOff } from "lucide-react";
+import RegisterModal from "../components/auth/RegisterModal";
 
 
 function Login() {
@@ -14,6 +15,7 @@ function Login() {
     role: "student",
   });
   const [showPassword, setShowPassword] = useState(false);
+  const [showRegister, setShowRegister] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -260,6 +262,21 @@ localStorage.setItem("name", res.data.name);
               
 
             </form>
+
+            <p className="mt-8 text-center text-slate-500">
+              New user? Click here!{" "}
+              <button
+                type="button"
+                onClick={() => setShowRegister(true)}
+                className="font-semibold text-sky-600 hover:text-sky-700 hover:underline"
+              >
+                Register
+              </button>
+            </p>
+
+            {showRegister && (
+              <RegisterModal onClose={() => setShowRegister(false)} />
+            )}
 
           </div>
 

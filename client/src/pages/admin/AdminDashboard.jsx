@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import PendingApprovals from "../../components/admin/PendingApprovals";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -253,6 +254,9 @@ function AdminDashboard() {
 
           </div>
         )}
+
+        {/* Registrations waiting for approval */}
+        <PendingApprovals onApproved={fetchUsers} />
 
         {/* Users table */}
         <div className="bg-white shadow-sm border border-slate-200 rounded-2xl overflow-hidden">

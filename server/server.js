@@ -9,6 +9,7 @@ import { Server } from "socket.io";
 import connectDB from "./config/db.js";
 
 import authRoutes from "./routes/authRoutes.js";
+import registrationRoutes from "./routes/registrationRoutes.js";
 import postRoutes from "./routes/postRoutes.js";
 import webinarRoutes from "./routes/webinarRoutes.js";
 import messageRoutes from "./routes/messageRoutes.js";
@@ -51,6 +52,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
+app.use("/api/registration-requests", registrationRoutes);
 
 app.use("/api/posts", postRoutes);
 app.use("/api/webinars", webinarRoutes);

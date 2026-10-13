@@ -1,0 +1,84 @@
+diff --git a/client/src/pages/Login.jsx b/client/src/pages/Login.jsx
+index 572b282..fede738 100644
+--- a/client/src/pages/Login.jsx
++++ b/client/src/pages/Login.jsx
+@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
+ import axios from "axios";
+ import { motion } from "framer-motion";
+ import { Eye, EyeOff } from "lucide-react";
++import RegisterModal from "../components/auth/RegisterModal";
+ 
+ 
+ function Login() {
+@@ -14,6 +15,7 @@ function Login() {
+     role: "student",
+   });
+   const [showPassword, setShowPassword] = useState(false);
++  const [showRegister, setShowRegister] = useState(false);
+ 
+   const handleChange = (e) => {
+     setFormData({
+@@ -261,6 +263,21 @@ localStorage.setItem("name", res.data.name);
+ 
+             </form>
+ 
++            <p className="mt-8 text-center text-slate-500">
++              New user? Click here!{" "}
++              <button
++                type="button"
++                onClick={() => setShowRegister(true)}
++                className="font-semibold text-sky-600 hover:text-sky-700 hover:underline"
++              >
++                Register
++              </button>
++            </p>
++
++            {showRegister && (
++              <RegisterModal onClose={() => setShowRegister(false)} />
++            )}
++
+           </div>
+ 
+         </div>
+diff --git a/client/src/pages/admin/AdminDashboard.jsx b/client/src/pages/admin/AdminDashboard.jsx
+index 49f903c..1b6447a 100644
+--- a/client/src/pages/admin/AdminDashboard.jsx
++++ b/client/src/pages/admin/AdminDashboard.jsx
+@@ -1,6 +1,7 @@
+ import React, { useState, useEffect, useMemo } from "react";
+ import axios from "axios";
+ import { useNavigate } from "react-router-dom";
++import PendingApprovals from "../../components/admin/PendingApprovals";
+ 
+ function AdminDashboard() {
+   const navigate = useNavigate();
+@@ -254,6 +255,9 @@ function AdminDashboard() {
+           </div>
+         )}
+ 
++        {/* Registrations waiting for approval */}
++        <PendingApprovals onApproved={fetchUsers} />
++
+         {/* Users table */}
+         <div className="bg-white shadow-sm border border-slate-200 rounded-2xl overflow-hidden">
+ 
+diff --git a/server/server.js b/server/server.js
+index 49ae40b..27e9de0 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -9,6 +9,7 @@ import { Server } from "socket.io";
+ import connectDB from "./config/db.js";
+ 
+ import authRoutes from "./routes/authRoutes.js";
++import registrationRoutes from "./routes/registrationRoutes.js";
+ import postRoutes from "./routes/postRoutes.js";
+ import webinarRoutes from "./routes/webinarRoutes.js";
+ import messageRoutes from "./routes/messageRoutes.js";
+@@ -51,6 +52,7 @@ app.use(cors());
+ app.use(express.json());
+ 
+ app.use("/api/auth", authRoutes);
++app.use("/api/registration-requests", registrationRoutes);
+ 
+ app.use("/api/posts", postRoutes);
+ app.use("/api/webinars", webinarRoutes);
