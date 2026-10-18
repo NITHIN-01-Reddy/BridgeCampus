@@ -1,16 +1,26 @@
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import {
   FaHome,
+  FaProjectDiagram,
   FaComments,
   FaBriefcase,
-  FaUserFriends,
-  FaVideo,
+  FaUserGraduate,
   FaUser,
 } from "react-icons/fa";
 
-import { Link } from "react-router-dom";
+const menu = [
+  { to: "/alumni-dashboard", label: "Dashboard", icon: FaHome },
+  { to: "/alumni-feed", label: "Feed", icon: FaProjectDiagram },
+  { to: "/alumni-chat", label: "Chat", icon: FaComments },
+  { to: "/alumni-jobs", label: "Opportunities", icon: FaBriefcase },
+  { to: "/alumni-students", label: "Students", icon: FaUserGraduate },
+  { to: "/alumni-profile", label: "Profile", icon: FaUser },
+];
 
 function AlumniSidebar() {
+  const { pathname } = useLocation();
+
   return (
     <div className="w-64 min-h-screen bg-orange-700 text-white p-6">
 
@@ -18,55 +28,26 @@ function AlumniSidebar() {
         BridgeCampus
       </h1>
 
-      <nav className="space-y-6">
+      <nav className="space-y-2">
 
-        <Link
-          to="/alumni-dashboard"
-          className="flex items-center gap-4"
-        >
-          <FaHome />
-          Dashboard
-        </Link>
+        {menu.map(({ to, label, icon: Icon }) => {
+          const active = pathname === to;
 
-        <Link
-          to="/alumni-chat"
-          className="flex items-center gap-4"
-        >
-          <FaComments />
-          Chat
-        </Link>
-
-        <Link
-          to="/alumni-jobs"
-          className="flex items-center gap-4"
-        >
-          <FaBriefcase />
-          Post Jobs
-        </Link>
-
-        <Link
-          to="/alumni-network"
-          className="flex items-center gap-4"
-        >
-          <FaUserFriends />
-          Alumni Network
-        </Link>
-
-        <Link
-          to="/alumni-webinars"
-          className="flex items-center gap-4"
-        >
-          <FaVideo />
-          Career Sessions
-        </Link>
-
-        <Link
-          to="/alumni-profile"
-          className="flex items-center gap-4"
-        >
-          <FaUser />
-          Profile
-        </Link>
+          return (
+            <Link
+              key={to}
+              to={to}
+              className={`flex items-center gap-4 rounded-xl px-4 py-3 transition ${
+                active
+                  ? "bg-white/20 font-semibold"
+                  : "hover:bg-white/10"
+              }`}
+            >
+              <Icon />
+              {label}
+            </Link>
+          );
+        })}
 
       </nav>
     </div>

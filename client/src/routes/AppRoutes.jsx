@@ -25,6 +25,7 @@ from "../pages/recommendations/JobRecommendations";
 import CourseRecommendations
 from "../pages/recommendations/CourseRecommendations";
 
+import StudentsPage from "../pages/students/StudentsPage";
 
 import CreateCourse from "../pages/lms/CreateCourse";
 import MentorCourses from "../pages/lms/MentorCourses";
@@ -89,6 +90,9 @@ function AppRoutes() {
   path="/alumni-dashboard"
   element={<AlumniDashboard />}
 />
+<Route path="/alumni-feed" element={<FeedPage />} />
+<Route path="/alumni-students" element={<StudentsPage />} />
+<Route path="/teacher-students" element={<StudentsPage />} />
 <Route
   path="/student-webinars"
   element={<WebinarPage />}

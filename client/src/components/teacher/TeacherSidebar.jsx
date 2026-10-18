@@ -1,18 +1,30 @@
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import {
   FaHome,
-  FaBook,
-  FaVideo,
-  FaClipboardCheck,
-  FaChartBar,
-  FaUser,
-  FaBriefcase,
   FaProjectDiagram,
+  FaComments,
+  FaBook,
+  FaBriefcase,
+  FaBuilding,
+  FaUserGraduate,
+  FaUser,
 } from "react-icons/fa";
 
-import { Link } from "react-router-dom";
+const menu = [
+  { to: "/teacher-dashboard", label: "Dashboard", icon: FaHome },
+  { to: "/teacher-feed", label: "Feed", icon: FaProjectDiagram },
+  { to: "/teacher-chat", label: "Chat", icon: FaComments },
+  { to: "/create-course", label: "Create Course", icon: FaBook },
+  { to: "/teacher-jobs", label: "Create Opportunity", icon: FaBriefcase },
+  { to: "/companies/create", label: "Create Company", icon: FaBuilding },
+  { to: "/teacher-students", label: "Students", icon: FaUserGraduate },
+  { to: "/teacher-profile", label: "Profile", icon: FaUser },
+];
 
 function TeacherSidebar() {
+  const { pathname } = useLocation();
+
   return (
     <div className="w-64 min-h-screen bg-purple-700 text-white p-6">
 
@@ -20,68 +32,26 @@ function TeacherSidebar() {
         BridgeCampus
       </h1>
 
-      <nav className="space-y-6">
+      <nav className="space-y-2">
 
-        <Link
-          to="/teacher-dashboard"
-          className="flex items-center gap-4"
-        >
-          <FaHome />
-          Dashboard
-        </Link>
+        {menu.map(({ to, label, icon: Icon }) => {
+          const active = pathname === to;
 
-        <Link
-          to="/teacher-courses"
-          className="flex items-center gap-4"
-        >
-          <FaBook />
-          Manage Courses
-        </Link>
-
-        <Link
-          to="/teacher-webinars"
-          className="flex items-center gap-4"
-        >
-          <FaVideo />
-          Webinars
-        </Link>
-
-        <Link
-                  to="/teacher-feed"
-                  className="flex items-center gap-4"
-                >
-                  <FaProjectDiagram />
-                  Feed
-                </Link>
-
-        <Link
-          to="/teacher-reports"
-          className="flex items-center gap-4"
-        >
-          <FaChartBar />
-          Reports
-        </Link>
-        <Link
-  to="/teacher-jobs"
-  className="flex items-center gap-4"
->
-  <FaBriefcase />
-  Opportunities
-</Link>
-<Link
-    to="/companies/create"
-    className="flex items-center gap-4"
->
-    🏢 Create Company
-</Link>
-
-        <Link
-          to="/teacher-profile"
-          className="flex items-center gap-4"
-        >
-          <FaUser />
-          Profile
-        </Link>
+          return (
+            <Link
+              key={to}
+              to={to}
+              className={`flex items-center gap-4 rounded-xl px-4 py-3 transition ${
+                active
+                  ? "bg-white/20 font-semibold"
+                  : "hover:bg-white/10"
+              }`}
+            >
+              <Icon />
+              {label}
+            </Link>
+          );
+        })}
 
       </nav>
     </div>

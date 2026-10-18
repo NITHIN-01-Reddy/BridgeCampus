@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
 
 import StudentSidebar from "../../components/student/StudentSidebar";
 import MentorSidebar from "../../components/mentor/MentorSidebar";
@@ -15,8 +16,11 @@ function ChatPage() {
 
   const role = localStorage.getItem("role");
 
+  // When a Connect button sends the user here, open that chat straight away
+  const location = useLocation();
+
   const [selectedUser, setSelectedUser] =
-    useState(null);
+    useState(location.state?.selectedUser || null);
 
   const renderSidebar = () => {
 
